@@ -1,0 +1,238 @@
+{
+  "tool": "yosr-data-check",
+  "version": "0.1.0",
+  "source": {
+    "kind": "hub",
+    "name": "YosrAI/yosr-anim-v1.1-sft",
+    "revision": "main"
+  },
+  "format": {
+    "requested": "auto",
+    "detected": "messages",
+    "rows_by_format": {
+      "messages": 1452
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "rows": 1352,
+      "parsed_rows": 1352
+    },
+    "val": {
+      "file": "val.jsonl",
+      "rows": 100,
+      "parsed_rows": 100
+    }
+  },
+  "options": {
+    "max_tokens": 2048,
+    "near_duplicate_threshold": 0.8
+  },
+  "tokens": {
+    "method": "tokenizer",
+    "detail": "tokenized with Qwen/Qwen3.5-9B (content only, chat-template special tokens not included)",
+    "tokenizer": "Qwen/Qwen3.5-9B"
+  },
+  "length_stats": {
+    "train": {
+      "count": 1352,
+      "min": 745,
+      "median": 1286.5,
+      "p95": 1884,
+      "max": 3000,
+      "mean": 1308.5,
+      "over_max_tokens": 43
+    },
+    "val": {
+      "count": 100,
+      "min": 816,
+      "median": 1334,
+      "p95": 1778,
+      "max": 2656,
+      "mean": 1320.4,
+      "over_max_tokens": 3
+    }
+  },
+  "duplicates": {
+    "train": {
+      "exact_groups": 0,
+      "exact_rows": 0,
+      "exact_extra_copies": 0,
+      "near_groups": 0,
+      "near_rows": 0
+    },
+    "val": {
+      "exact_groups": 0,
+      "exact_rows": 0,
+      "exact_extra_copies": 0,
+      "near_groups": 0,
+      "near_rows": 0
+    }
+  },
+  "leakage": {
+    "train/val": {
+      "exact_prompt": {
+        "groups": 0,
+        "val_rows": 0
+      },
+      "near_prompt": {
+        "pairs": 0,
+        "val_rows": 0
+      },
+      "exact_row": {
+        "groups": 0,
+        "val_rows": 0
+      },
+      "near_row": {
+        "pairs": 0,
+        "val_rows": 0
+      }
+    }
+  },
+  "metadata": {
+    "license": "cc-by-4.0",
+    "license_source": "dataset card metadata",
+    "license_file": "LICENSE",
+    "readme": "README.md"
+  },
+  "pii": {
+    "method": "regex-only",
+    "note": "Regex-only scan: incomplete by design. It misses names, addresses and unusual formats, and it can flag look-alike numbers. Matched values are never written to reports.",
+    "totals": {
+      "email": 14,
+      "phone": 2,
+      "ipv4": 8
+    },
+    "by_split": {
+      "train": {
+        "rows_with_hits": 10,
+        "matches": {
+          "email": 14,
+          "ipv4": 8,
+          "phone": 2
+        },
+        "rows_by_type": {
+          "email": [
+            189,
+            199,
+            215,
+            318,
+            752,
+            860,
+            1097,
+            1155
+          ],
+          "ipv4": [
+            376,
+            1155
+          ],
+          "phone": [
+            199,
+            399
+          ]
+        }
+      },
+      "val": {
+        "rows_with_hits": 0,
+        "matches": {},
+        "rows_by_type": {}
+      }
+    }
+  },
+  "summary": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+  },
+  "findings": [
+    {
+      "severity": "warn",
+      "check": "length.over_max_tokens",
+      "message": "43 row(s) exceed --max-tokens 2048 and would be truncated",
+      "split": "train",
+      "count": 43,
+      "rows": [
+        6,
+        13,
+        62,
+        68,
+        96,
+        140,
+        152,
+        262,
+        376,
+        401,
+        517,
+        536,
+        562,
+        590,
+        624,
+        670,
+        673,
+        747,
+        790,
+        875,
+        916,
+        923,
+        941,
+        950,
+        1007,
+        1018,
+        1033,
+        1054,
+        1084,
+        1125,
+        1155,
+        1164,
+        1165,
+        1168,
+        1181,
+        1231,
+        1258,
+        1264,
+        1268,
+        1273,
+        1286,
+        1300,
+        1331
+      ]
+    },
+    {
+      "severity": "warn",
+      "check": "length.over_max_tokens",
+      "message": "3 row(s) exceed --max-tokens 2048 and would be truncated",
+      "split": "val",
+      "count": 3,
+      "rows": [
+        7,
+        82,
+        86
+      ]
+    },
+    {
+      "severity": "warn",
+      "check": "pii.regex",
+      "message": "10 row(s) contain regex PII candidates (email: 14, ipv4: 8, phone: 2); values are not shown",
+      "split": "train",
+      "count": 10,
+      "matches": {
+        "email": 14,
+        "ipv4": 8,
+        "phone": 2
+      },
+      "rows": [
+        189,
+        199,
+        215,
+        318,
+        376,
+        399,
+        752,
+        860,
+        1097,
+        1155
+      ]
+    }
+  ]
+}
