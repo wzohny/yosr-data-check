@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yosr-data-check"
+version = "0.1.0"
+description = "Audit supervised fine-tuning datasets before training: format, duplicates, split leakage, lengths, license and a regex PII scan."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Wael Zohny" }]
+requires-python = ">=3.10"
+keywords = ["dataset", "fine-tuning", "sft", "data-quality", "duplicates", "leakage", "pii", "llm", "arabic"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+hub = ["huggingface_hub>=0.20"]
+parquet = ["pyarrow>=14"]
+tokenizer = ["tokenizers>=0.15"]
+all = ["huggingface_hub>=0.20", "pyarrow>=14", "tokenizers>=0.15"]
+test = ["pytest>=8", "pyarrow>=14"]
+
+[project.scripts]
+yosr-data-check = "yosr_data_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/wzohny/yosr-data-check"
+"Hugging Face" = "https://huggingface.co/YosrAI"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/SECURITY.md",
+  "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
